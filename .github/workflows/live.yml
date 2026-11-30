@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  actions: write  # to start deploy.yml and the next shift
+  actions: write  # to start the next shift
   contents: write  # to push the feed branch
 
 concurrency:
