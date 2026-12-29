@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Get the live chance model and name spellings
+      - name: Get the live chance model, the live reference numbers and name spellings
         env:
           TOKEN: ${{ secrets.MAIN_REPO_TOKEN || github.token }}
         run: |
@@ -52,6 +52,9 @@ jobs:
             -o "$2" "https://api.github.com/repos/discomystery/last-change/contents/$1?ref=data"; }
           get models/xg_live_v1.pkl app/data/models/xg_live_v1.pkl \
             || echo "::notice::The live model is not on the data branch yet (the first full update after the live code merges saves it)"
+          # What the live page's flags compare a game with (pipeline/live/reference.py); without it the feed runs as before.
+          get models/live_ref.json app/data/models/live_ref.json \
+            || echo "::notice::live_ref.json is not on the data branch yet (the next full update saves it)"
           for f in countries wikidata; do
             get "raw/names/$f.json" "app/data/raw/names/$f.json" || true
           done
